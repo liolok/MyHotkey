@@ -699,6 +699,40 @@ fn.LiftDumbbellOrStop = function()
     and Use(bell, bell:HasTag('lifting') and 'STOP_LIFT_DUMBBELL' or 'LIFT_DUMBBELL')
 end
 
+fn.ThrowDumbbell = function()
+  if not (IsPlaying('wolfgang') and ThePlayer:HasTag('mightiness_mighty')) then return end -- only Mighty Wolfgang can throw
+  if ThePlayer:HasTag('steeringboat') or ThePlayer:HasTag('rotatingboat') then return end -- vanilla TOSS is not offered while steering
+  if TheInput:GetHUDEntityUnderMouse() then return end -- cursor over HUD, no valid world position
+
+  local bell = FindDumbbell()
+  if not bell then return end
+  if bell ~= (Inv() and Inv():GetEquippedItem(EQUIPSLOTS.HANDS)) then Use(bell, 'EQUIP') end -- equip in need
+
+  local pos = Get(TheInput, 'GetWorldPosition')
+  return Do(BufferedAction(ThePlayer, nil, ACTIONS.TOSS, bell, pos), 'RightClick', pos.x, pos.z)
+end
+
+fn.HookPlayerActionPicker = function(self) -- inject playeractionpicker component
+  if self._hotkey_throw_dumbbell_filter then return end
+  self._hotkey_throw_dumbbell_filter = true
+
+  local OldGetRightClickActions = self.GetRightClickActions
+  function self:GetRightClickActions(position, target, spellbook)
+    local actions = OldGetRightClickActions(self, position, target, spellbook)
+    local top = actions and actions[1]
+    if
+      Get(T, 'handler', 'ThrowDumbbell') -- key binding enabled: disable vanilla right-click throw to prevent accidental throws
+      and top
+      and top.action == ACTIONS.TOSS
+      and top.invobject
+      and top.invobject:HasTag('dumbbell')
+    then
+      return {} -- server would pick TOSS as top action, so don't promote next action (e.g. Mount) which server would reject anyway
+    end
+    return actions
+  end
+end
+
 --------------------------------------------------------------------------------
 -- Wendy | 温蒂
 

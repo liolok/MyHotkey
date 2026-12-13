@@ -42,6 +42,7 @@ No need to restart game, [customize shortcuts](https://steamcommunity.com/shared
 
 - Dumbbell: Equip Dumbbell, or switch back to former hand equipment.
 - Lift Dumbbell or Stop: Equip Dumbbell and "Lift", or "Stop Lifting". (Priority: Gembell > Marbell > Golden Dumbbell > Dumbbell > Icebell > Firebell > Thermbell)
+- Throw Dumbbell (Key binding will disable vanilla right-click throw)
 
 ### Wendy
 

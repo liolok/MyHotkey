@@ -22,4 +22,6 @@ AddClassPostConstruct('widgets/controls', function(self) T.CONTROLS = self end) 
 PrefabFiles = { 'generic_blink_marker' } -- Furthest Telepoof target position display | 最远传送目标位置显示
 AddComponentPostInit('playercontroller', FN.RefreshBlinkMarker)
 
+AddComponentPostInit('playeractionpicker', FN.HookPlayerActionPicker) -- Disable vanilla right-click dumbbell throw when hotkey bound | 绑定热键时禁用原生的右键投掷哑铃
+
 AddPrefabPostInit('mermguard', function(inst) return inst:DoTaskInTime(1, FN.HookMermGuard) end)

@@ -205,6 +205,11 @@ Priority: Gembell > Marbell > Golden Dumbbell > Dumbbell > Icebell > Firebell > 
 优先级：宝石 > 大理石 > 黄金 > 石头 > 冰铃 > 火铃 > 热铃]]
   )
 )
+Config(
+  'ThrowDumbbell',
+  T('Wolfgang: Throw Dumbbell', '沃尔夫冈：投掷哑铃'),
+  T('Key binding will disable vanilla right-click throw', '键位绑定会禁用原生的右键投掷')
+)
 
 Header('Wendy', '温蒂')
 Config('WalkToLostToy', T("Wendy: Walk to Pipspook's lost toy", '温蒂：走向小惊吓遗失的玩具'))
