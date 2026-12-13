@@ -95,7 +95,11 @@ Priority: Walking Cane > The Lazy Explorer > King's Staff > Charged Elding Spear
 优先级：步行手杖 > 懒人魔杖 > 国王魔杖 > 充能奔雷矛 > 木手杖 > 铥矿棒 > 迅捷气球]]
   )
 )
-Config('UseArmorSnurtleShell', T('Snurtle Shell Armor', '蜗壳护甲'), T('Equip / Use', '装备/使用'))
+Config(
+  'UseArmorSnurtleShell',
+  T('Snurtle Shell Armor', '蜗壳护甲'),
+  T('Equip and Use, or siwtch back to former body equipment.', '装备并使用，或切换回之前的身体装备。')
+)
 Config(
   'UsePurpleAmulet',
   T('Nightmare Amulet', '梦魇护符'),

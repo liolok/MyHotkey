@@ -278,8 +278,7 @@ fn.UseArmorSnurtleShell = function()
   if not IsPlaying() then return end
 
   local armor = Find('armorsnurtleshell')
-  local body_item = Inv() and Inv():GetEquippedItem(EQUIPSLOTS.BODY)
-  return Use(armor, body_item == armor and 'USEITEM' or 'EQUIP')
+  return SwitchBody(armor) and ThePlayer:DoTaskInTime(0.1, function() return Use(armor, 'USEITEM') end)
 end
 
 fn.UsePurpleAmulet = function() return IsPlaying() and SwitchBody(Find('purpleamulet')) end

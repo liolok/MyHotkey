@@ -10,7 +10,7 @@ No need to restart game, [customize shortcuts](https://steamcommunity.com/shared
 - Equip Lantern: Equip a Lantern or switch back to former hand equipment.
 - Open/Close Polar Bearger Bin
 - Walking Cane: Equip a speed-up hand tool, or switch back to former hand equipment. (Priority: Walking Cane > The Lazy Explorer > King's Staff > Charged Elding Spear > Wooden Walking Stick > Thulecite Club > Speedy Balloon)
-- Equip / Use Snurtle Shell Armor
+- Snurtle Shell Armor: Equip and Use, or siwtch back to former body equipment.
 - Nightmare Amulet: Equip one, or switch back to the former body equipment.
 - The Lazy Forager: Equip one, or switch back to the former body equipment.
 - Magiluminescence: Equip one, or switch back to the former body equipment.
