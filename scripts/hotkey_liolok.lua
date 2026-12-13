@@ -160,20 +160,23 @@ local function UseOnScene(item, action, target)
   return true
 end
 
-local former_hand = {}
-local function SwitchHand(item)
+local former_equipment = { [EQUIPSLOTS.HANDS] = {}, [EQUIPSLOTS.BODY] = {} }
+local function SwitchEquipment(slot, item)
   if not item then return end
 
-  local current_hand_item = Inv() and Inv():GetEquippedItem(EQUIPSLOTS.HANDS)
-  if current_hand_item == item then
-    if former_hand[item] then return Use(former_hand[item], 'EQUIP') end
+  local current_item = Inv() and Inv():GetEquippedItem(slot)
+  if current_item == item then
+    if former_equipment[slot][item] then return Use(former_equipment[slot][item], 'EQUIP') end
   else
-    former_hand[item] = current_hand_item
+    former_equipment[slot][item] = current_item
     Use(item, 'EQUIP')
   end
 
-  return true -- item equipped on hand slot
+  return true -- item equipped to slot
 end
+
+local function SwitchHand(item) return SwitchEquipment(EQUIPSLOTS.HANDS, item) end
+local function SwitchBody(item) return SwitchEquipment(EQUIPSLOTS.BODY, item) end
 
 local function TryTaskTwice(callback, container)
   if type(callback) == 'function' and not callback() then -- task not done, open container and retry.
@@ -278,6 +281,10 @@ fn.UseArmorSnurtleShell = function()
   local body_item = Inv() and Inv():GetEquippedItem(EQUIPSLOTS.BODY)
   return Use(armor, body_item == armor and 'USEITEM' or 'EQUIP')
 end
+
+fn.UsePurpleAmulet = function() return IsPlaying() and SwitchBody(Find('purpleamulet')) end
+fn.UseOrangeAmulet = function() return IsPlaying() and SwitchBody(Find('orangeamulet')) end
+fn.UseYellowAmulet = function() return IsPlaying() and SwitchBody(Find('yellowamulet')) end
 
 fn.JumpInOrMigrate = function()
   if not IsPlaying() or Get(ThePlayer, 'GetCurrentPlatform') then return end

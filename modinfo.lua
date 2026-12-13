@@ -97,6 +97,30 @@ Priority: Walking Cane > The Lazy Explorer > King's Staff > Charged Elding Spear
 )
 Config('UseArmorSnurtleShell', T('Snurtle Shell Armor', '蜗壳护甲'), T('Equip / Use', '装备/使用'))
 Config(
+  'UsePurpleAmulet',
+  T('Nightmare Amulet', '梦魇护符'),
+  T(
+    'Equip one, or switch back to the former body equipment.',
+    '装备梦魇护符，或切换回之前的身体装备。'
+  )
+)
+Config(
+  'UseOrangeAmulet',
+  T('The Lazy Forager', '懒人护符'),
+  T(
+    'Equip one, or switch back to the former body equipment.',
+    '装备懒人护符，或切换回之前的身体装备。'
+  )
+)
+Config(
+  'UseYellowAmulet',
+  T('Magiluminescence', '魔光护符'),
+  T(
+    'Equip one, or switch back to the former body equipment.',
+    '装备魔光护符，或切换回之前的身体装备。'
+  )
+)
+Config(
   'JumpInOrMigrate',
   T('Jump In / Travel via', '跳入/游历'),
   T(
