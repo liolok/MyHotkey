@@ -269,8 +269,14 @@ end
 fn.UseCane = function()
   return IsPlaying()
     and SwitchHand(
-      FindPrefabs('cane', 'orangestaff', 'king_cane', 'spear_wathgrithr_lightning', 'walking_stick', 'ruins_bat')
-        or FindFueled('balloonspeed')
+      FindPrefabs(
+        'cane',
+        'orangestaff',
+        'king_cane',
+        'spear_wathgrithr_lightning_charged',
+        'walking_stick',
+        'ruins_bat'
+      ) or FindFueled('balloonspeed')
     )
 end
 
